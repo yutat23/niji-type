@@ -12,6 +12,8 @@ from fontTools.ttLib.tables._g_l_y_f import (
     GlyphComponent,
 )
 
+import words
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "source" / "ZenMaruGothic-Bold.ttf"
 DEST = ROOT / "docs" / "fonts"
@@ -20,21 +22,21 @@ LIGHT = "E33168 F36632 CB8A00 009A6D 009BC2 375CE6 9344D7".split()
 DARK = "FF74AC FF955D FFDB58 5AE4AC 4FD9F0 869DFF CE95FF".split()
 
 
-def set_identity(font):
+def set_identity(font, family, description):
+    ps_name = family.replace(" ", "") + "-Bold"
     # Keep the original copyright, designer and license records.
     names = font["name"]
     names.names = [r for r in names.names if r.nameID in (0, 9, 13, 14)]
     font["head"].fontRevision = 1.0
     font["OS/2"].achVendID = "NONE"
     fields = {
-        1: "Niji Type",
+        1: family,
         2: "Bold",
-        3: "1.000;NONE;NijiType-Bold",
-        4: "Niji Type Bold",
+        3: f"1.000;NONE;{ps_name}",
+        4: f"{family} Bold",
         5: "Version 1.000",
-        6: "NijiType-Bold",
-        10: "A seven-color adaptation of Zen Maru Gothic Bold. Use calt for "
-            "a wave or disable calt and enable ss01 for a forward rainbow.",
+        6: ps_name,
+        10: description,
     }
     for key, value in fields.items():
         names.setName(value, key, 3, 1, 0x409)
@@ -82,10 +84,15 @@ def add_colors(font):
     font.setGlyphOrder(order)
     font["maxp"].numGlyphs = len(order)
     font["post"].formatType = 3.0
+    set_palettes(font, layers, LIGHT, DARK)
+    return groups
+
+
+def set_palettes(font, layers, light, dark):
     font["COLR"] = buildCOLR(layers, version=0, glyphMap=font.getReverseGlyphMap())
     palettes = [
         [tuple(c / 255 for c in bytes.fromhex(rgb)) + (1.0,) for rgb in colors]
-        for colors in (LIGHT, DARK)
+        for colors in (light, dark)
     ]
     font["CPAL"] = buildCPAL(
         palettes,
@@ -94,7 +101,6 @@ def add_colors(font):
             ColorPaletteType.USABLE_WITH_DARK_BACKGROUND,
         ],
     )
-    return groups
 
 
 def features(groups):
@@ -123,23 +129,44 @@ def features(groups):
     return "\n".join(rows)
 
 
-def main():
+def new_font(family, description):
     font = TTFont(SOURCE, recalcTimestamp=False)
     # This horizontal font supplies its own shaping rules.
     for tag in ("GSUB", "GPOS", "GDEF", "BASE", "vhea", "vmtx", "DSIG"):
         if tag in font:
             del font[tag]
-    set_identity(font)
-    groups = add_colors(font)
-    addOpenTypeFeaturesFromString(font, features(groups))
-    print(f"{len(groups[0]):,} mapped glyphs → {len(font.getGlyphOrder()):,} total")
-    DEST.mkdir(parents=True, exist_ok=True)
-    (DEST / "OFL.txt").write_bytes((ROOT / "OFL.txt").read_bytes())
+    set_identity(font, family, description)
+    return font
+
+
+def save(font):
+    stem = font["name"].getDebugName(6)
     for flavor in (None, "woff", "woff2"):
         font.flavor = flavor
-        path = DEST / f"NijiType-Bold.{flavor or 'ttf'}"
+        path = DEST / f"{stem}.{flavor or 'ttf'}"
         font.save(path)
         print(path.relative_to(ROOT), path.stat().st_size)
+
+
+def build_words():
+    font = new_font("Niji Type Words", "Color names in English and Japanese. "
+                    "Based on Zen Maru Gothic Bold.")
+    layers, rules = words.build_rules(font, variant)
+    light, dark, _ = zip(*words.COLORS)
+    set_palettes(font, layers, light, dark)
+    addOpenTypeFeaturesFromString(font, rules)
+    save(font)
+
+
+def main():
+    DEST.mkdir(parents=True, exist_ok=True)
+    (DEST / "OFL.txt").write_bytes((ROOT / "OFL.txt").read_bytes())
+    font = new_font("Niji Type", "A seven-color adaptation of Zen Maru Gothic Bold. Use calt for "
+                    "a wave or disable calt and enable ss01 for a forward rainbow.")
+    groups = add_colors(font)
+    addOpenTypeFeaturesFromString(font, features(groups))
+    save(font)
+    build_words()
 
 
 if __name__ == "__main__":

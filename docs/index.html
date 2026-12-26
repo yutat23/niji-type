@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Try Niji Type in your browser or text editor. Watch seven colors shift as you type in English or Japanese.">
+  <meta name="description" content="Try Niji Type in your browser or text editor. Type in rainbow colors or highlight English and Japanese color names with Niji Type Words.">
   <title>Niji Type / にじいろの文字</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
   <link rel="canonical" href="https://nijitype.yutat23.com/">
@@ -33,7 +33,12 @@
           <span class="en">Dark</span><span lang="ja" class="ja">ダーク</span>
         </label>
       </nav>
-      <fieldset>
+      <fieldset class="families">
+        <legend class="sr"><span class="en">Font</span><span class="ja" lang="ja">フォント</span></legend>
+        <label><input type="radio" name="family" id="original" checked><span>Niji Type</span></label>
+        <label><input type="radio" name="family" id="words"><span>Niji Type Words</span></label>
+      </fieldset>
+      <fieldset class="modes">
         <legend class="sr"><span class="en">Color mode</span><span class="ja" lang="ja">色のつき方</span></legend>
         <label>
           <input type="radio" name="mode" id="wave" checked>
@@ -48,6 +53,10 @@
           <span><span class="en">Plain</span><span class="ja" lang="ja">単色</span></span>
         </label>
       </fieldset>
+      <p class="swatches">
+        <span class="en">Red · Orange · Yellow · Green · Blue · Purple</span>
+        <span class="ja" lang="ja">赤　橙　黄　緑　青　紫</span>
+      </p>
     </header>
 
     <section class="paper">
@@ -61,7 +70,7 @@
             <path id="arrow" d="M2 5C16 2 36 8 39 30M30 23Q35 28 39 31L45 21"/>
           </svg>
         </span>
-        <input type="text" id="latin" value="Rainbow" placeholder="Type here" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="tip">
+        <input type="text" id="latin" value="Rainbow" data-words="Red, green, blue" placeholder="Type here" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="tip">
       </label>
       <label class="ja" for="kana" lang="ja">
         <span class="pencil">
@@ -69,11 +78,15 @@
           ここに入力
           <svg class="curve" viewBox="0 0 48 36" aria-hidden="true"><use href="#arrow"/></svg>
         </span>
-        <input type="text" id="kana" value="にじいろのもじ" placeholder="ここに入力" autocomplete="off" spellcheck="false" aria-describedby="tip">
+        <input type="text" id="kana" value="にじいろのもじ" data-words="緑の葉と赤い実" placeholder="ここに入力" autocomplete="off" spellcheck="false" aria-describedby="tip">
       </label>
     </section>
 
     <div id="tip" aria-live="polite">
+      <p class="word-tip">
+        <span class="en">Try typing <b>green</b>. When you add the n, the whole word turns green. Add <b>house</b> and it changes back.</span>
+        <span class="ja" lang="ja">「みどり」と打ってみてください。「り」を足すと3文字まとめて緑に。「緑」「ミドリ」「Green」も試せます。</span>
+      </p>
       <p class="wave">
         <span class="en">Type <b>!</b> after Rainbow. The R turns pink. Press Backspace and it turns violet again.</span>
         <span class="ja" lang="ja">「にじいろのもじ」に「！」を足すと、先頭の「に」が紫からピンクに。「！」を消すと紫に戻ります。</span>
@@ -91,23 +104,44 @@
     <section class="desktop">
       <div>
         <h2>
-          <span class="en">Bring the rainbow to your text editor.</span>
-          <span class="ja" lang="ja">テキストエディタでも、虹色に。</span>
+          <span class="en">Try both fonts in your editor.</span>
+          <span class="ja" lang="ja">お使いのエディタでも。</span>
         </h2>
-        <p class="en">Install the TTF and try <strong>Niji Type</strong> in your favorite editor. Even a plain text file can change color as you type.</p>
-        <p class="ja" lang="ja">TTF をインストールして、お使いのエディタで「Niji Type」を選んでみてください。いつものテキストファイルも、打つたびにカラフルに。</p>
-        <a class="install" href="fonts/NijiType-Bold.ttf" download>
-          <span class="en">Download TTF</span><span class="ja" lang="ja">TTF をダウンロード</span>
-          <span aria-hidden="true">↓</span>
-        </a>
+        <p class="en">Choose a TTF, install it, then select the font by name in your editor.</p>
+        <p class="ja" lang="ja">お好きな TTF をインストールして、エディタでフォント名を選んでください。</p>
+        <div class="font-downloads">
+          <div>
+            <h3>Niji Type</h3>
+            <p class="en">Seven colors shift as you type.</p>
+            <p class="ja" lang="ja">一文字打つたび、虹色に。</p>
+            <a class="install" href="fonts/NijiType-Bold.ttf" download aria-label="Niji Type TTF">TTF ↓</a>
+            <a href="fonts/NijiType-Bold.woff2" download aria-label="Niji Type WOFF2">WOFF2</a>
+            <a href="fonts/NijiType-Bold.woff" download aria-label="Niji Type WOFF">WOFF</a>
+          </div>
+          <div>
+            <h3>Niji Type Words</h3>
+            <p class="en">Only color names light up.</p>
+            <p class="ja" lang="ja">色の名前だけ、その色に。</p>
+            <a class="install" href="fonts/NijiTypeWords-Bold.ttf" download aria-label="Niji Type Words TTF">TTF ↓</a>
+            <a href="fonts/NijiTypeWords-Bold.woff2" download aria-label="Niji Type Words WOFF2">WOFF2</a>
+            <a href="fonts/NijiTypeWords-Bold.woff" download aria-label="Niji Type Words WOFF">WOFF</a>
+          </div>
+        </div>
+        <details class="dictionary">
+          <summary><span class="en">Words in 12 colors</span><span class="ja" lang="ja">Words で色づく12色</span></summary>
+          <p class="en">English ignores case. In Japanese, even part of a word can match. In 緑茶, only 緑 turns green.</p>
+          <p class="ja" lang="ja">英語は大文字と小文字を区別しません。日本語は「緑茶」の「緑」のように、言葉の一部も色づきます。</p>
+          <p class="names en">Red · Orange · Yellow · Green · Cyan · Blue · Indigo · Violet · Purple · Pink · Brown · Gray</p>
+          <p class="names ja" lang="ja">赤　橙　黄色　緑　水色　青　藍色　菫色　紫　ピンク　茶色　灰色</p>
+        </details>
         <p class="note">
           <span class="en">Some editors may display the text in a single color.</span>
           <span class="ja" lang="ja">※ エディタによっては単色で表示される場合があります。</span>
         </p>
         <details>
           <summary>
-            <span class="en">Editors we tested and how to set them up</span>
-            <span class="ja" lang="ja">動作確認済みのエディタと設定例</span>
+            <span class="en">Editors tested with Niji Type</span>
+            <span class="ja" lang="ja">Niji Type の動作確認環境と設定例</span>
           </summary>
           <h3 class="en">TextEdit on macOS</h3>
           <h3 class="ja" lang="ja">テキストエディット（Mac）</h3>
@@ -138,8 +172,9 @@
         <p class="credits">Zen Maru Gothic Bold · <a href="fonts/OFL.txt">SIL OFL 1.1</a></p>
       </div>
       <div class="downloads">
-        <a href="fonts/NijiType-Bold.woff2" download>WOFF2 ↓</a>
-        <a href="fonts/NijiType-Bold.woff" download>WOFF ↓</a>
+        <a href="https://github.com/yutat23/niji-type/releases/latest">
+          <span class="en">Both fonts ↗</span><span class="ja" lang="ja">2書体まとめて ↗</span>
+        </a>
         <a href="https://github.com/yutat23/niji-type" target="_blank" rel="noopener noreferrer">
           GitHub <span aria-hidden="true">↗</span>
           <span class="sr en">(opens in a new tab)</span>

@@ -8,7 +8,17 @@ Niji Type は、文字を打つたびに、それまで打った文字も7色に
 
 [![「にじいろのもじ」に「！」を、Rainbow に ! を足したり消したりすると、先頭まで色が順に変わる様子](docs/images/typing.gif)](https://nijitype.yutat23.com/#ja)
 
-## まずは一文字、打ってみる
+## Niji Type Words
+
+[色の名前を打ってみる](https://nijitype.yutat23.com/?font=words#ja) · [TTF](https://nijitype.yutat23.com/fonts/NijiTypeWords-Bold.ttf) · [WOFF2](https://nijitype.yutat23.com/fonts/NijiTypeWords-Bold.woff2) · [2書体まとめてダウンロード](https://github.com/yutat23/niji-type/releases/latest)
+
+「緑の葉と赤い実」と打つと、「緑」と「赤」だけがそれぞれの色に。**Niji Type Words** は、色の名前を見つけるとその色で表示する、もう一つのフォントです。ほかの文字にはアプリの文字色が使われます。2書体を一緒にインストールできます。
+
+「みどり」「緑」「ミドリ」「Green」「green」はすべて緑色です。日本語では「緑茶」の「緑」も色づきます。英語では大文字と小文字を区別せず、前後に英数字やアンダースコアが続く場合は色をつけません。例えば `greenhouse` はそのままです。アプリが文字列を分けて描画する場合、結果が変わることがあります。
+
+対応する12色は赤・橙・黄・緑・水色・青・藍色・菫色・紫・ピンク・茶色・灰色です。[表記と配色の一覧](scripts/words.py) を編集して下記の手順で両方のフォントを作り直せます。
+
+## Niji Type を試す
 
 [デモページ](https://nijitype.yutat23.com/#ja) の入力欄には、日本語も英語も入力できます。見本の文字はページの表示言語に合わせて切り替わります。リポジトリを手元に保存すれば、[docs/index.html](docs/index.html#ja) を開くだけでオフラインでも試せます。入力した文字はサーバーに送信しません。
 
@@ -81,4 +91,4 @@ python3 -m venv .venv
 
 ## クレジットとライセンス
 
-Niji Type は、Yoshimichi Ohira 氏による [Zen Maru Gothic Bold](https://github.com/google/fonts/tree/main/ofl/zenmarugothic) をベースにしています。元のフォントと改変版のライセンスは [SIL Open Font License 1.1](OFL.txt) です。フォントを再配布する際はライセンスを同梱してください。
+Niji Type と Niji Type Words は、Yoshimichi Ohira 氏による [Zen Maru Gothic Bold](https://github.com/google/fonts/tree/main/ofl/zenmarugothic) をベースにしています。元のフォントと改変版のライセンスは [SIL Open Font License 1.1](OFL.txt) です。フォントを再配布する際はライセンスを同梱してください。

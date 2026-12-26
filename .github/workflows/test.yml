@@ -25,5 +25,5 @@ jobs:
           python scripts/build.py
           # Compression can differ across operating systems. The tests
           # compare the decoded web font tables against the desktop font.
-          git diff --exit-code -- docs/fonts/NijiType-Bold.ttf docs/fonts/OFL.txt
+          git diff --exit-code -- docs/fonts/NijiType-Bold.ttf docs/fonts/NijiTypeWords-Bold.ttf docs/fonts/OFL.txt
           python -m unittest discover -s tests -v

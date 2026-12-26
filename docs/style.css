@@ -7,6 +7,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Niji Type Words";
+  src: url("fonts/NijiTypeWords-Bold.woff2") format("woff2"),
+       url("fonts/NijiTypeWords-Bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
 * { box-sizing: border-box; }
 body {
   --canvas: #faf5e9;
@@ -182,9 +190,25 @@ body:has(#plain:checked) input[type="text"] { font-feature-settings: "calt" 0, "
 p { margin: 0; }
 #tip { text-align: center; margin: 18px auto 36px; }
 #tip p { display: none; }
-body:has(#wave:checked) .wave,
-body:has(#forward:checked) .forward,
-body:has(#plain:checked) .plain { display: block; }
+body:not(:has(#words:checked)):has(#wave:checked) .wave,
+body:not(:has(#words:checked)):has(#forward:checked) .forward,
+body:not(:has(#words:checked)):has(#plain:checked) .plain,
+body:has(#words:checked) #tip .word-tip { display: block; }
+header h2 { flex: 1 0 55%; }
+.families { margin-right: auto; }
+.swatches { display: none; }
+body:has(#words:checked) .modes { display: none; }
+body:has(#words:checked) .swatches { display: block; padding: 6px 0; }
+.swatches, .dictionary .names {
+  font: 700 20px/1.65 "Niji Type Words", sans-serif;
+  font-palette: var(--palette);
+}
+body:has(#words:checked) .paper input[type="text"] {
+  font-family: "Niji Type Words", sans-serif;
+  font-feature-settings: "calt" 1, "ss01" 0;
+  color: black;
+}
+body:has(#dark:checked):has(#words:checked) .paper input[type="text"] { color: white; }
 .desktop {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 37%;
@@ -208,6 +232,13 @@ body:has(#plain:checked) .plain { display: block; }
   margin: 18px 0 14px;
 }
 .install:hover { background: var(--accent); color: var(--paper); }
+.font-downloads { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0 6px; }
+.font-downloads h3 { margin: 0; font-size: 19px; }
+.font-downloads p { font-size: 14px; margin-top: 0; }
+.font-downloads a { font-size: 13px; font-weight: 650; }
+.font-downloads a + a { margin-left: 9px; }
+.font-downloads .install { padding: 8px 16px; margin: 10px 0; font-size: 15px; }
+.dictionary { margin-bottom: 12px; }
 .desktop .note { margin: 0 0 12px; font-size: 13px; }
 details { font-size: 14px; }
 details h3 { margin: 16px 0 0; font-size: 15px; }
@@ -237,7 +268,7 @@ footer {
 .credits { margin-top: 10px; font-size: 13px; }
 .downloads { color: var(--ink); gap: 18px; white-space: nowrap; font-weight: 650; }
 @media (max-width: 940px) {
-  fieldset { flex-basis: 100%; }
+  .swatches { font-size: 17px; }
   fieldset label { flex: 1; }
 }
 @media (max-width: 760px) {
@@ -245,7 +276,8 @@ footer {
   h1 img { border-radius: 12px; }
   h2 { font-size: clamp(15px, 4.5vw, 22px); }
   header { padding: 20px 0; gap: 12px 6px; }
-  fieldset { margin: 0 auto; }
+  fieldset, .swatches { flex-basis: 100%; margin: 0 auto; text-align: center; }
+  .swatches { font-size: clamp(14px, 4vw, 17px); }
   nav { gap: 8px; font-size: 12px; }
   .theme { gap: 4px; }
   fieldset label > span { font-size: 13px; padding: 7px 4px; }
@@ -257,4 +289,19 @@ footer {
   .desktop h2 { font-size: 22px; line-height: 1.35; }
   .example { max-width: 440px; }
   footer { flex-direction: column-reverse; align-items: start; }
+}
+
+@media (max-width: 540px) {
+  header h2 { flex: 1 0 auto; }
+  .font-downloads { gap: 10px; }
+  .font-downloads h3 { font-size: 16px; }
+  .font-downloads p { font-size: 12px; min-height: 3.4em; }
+  .font-downloads .install { display: block; text-align: center; }
+  .font-downloads a + a { margin: 0 4px; font-size: 12px; }
+}
+
+@media (min-width: 761px) {
+  header { display: grid; grid-template-columns: 1fr auto; }
+  .modes, .swatches { justify-self: end; }
+  fieldset label { flex: auto; white-space: nowrap; }
 }

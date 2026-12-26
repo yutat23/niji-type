@@ -8,7 +8,17 @@ Niji Type is a Japanese and Latin color font that shifts through seven colors as
 
 [![Adding and removing an exclamation mark after Rainbow and にじいろのもじ shifts the colors of the letters already on screen.](docs/images/typing.gif)](https://nijitype.yutat23.com/)
 
-## Try it
+## Niji Type Words
+
+[Try color names](https://nijitype.yutat23.com/?font=words#en) · [TTF](https://nijitype.yutat23.com/fonts/NijiTypeWords-Bold.ttf) · [WOFF2](https://nijitype.yutat23.com/fonts/NijiTypeWords-Bold.woff2) · [Download both families](https://github.com/yutat23/niji-type/releases/latest)
+
+Type `green tea` and **Niji Type Words** turns just `green` green. Keep typing after `green` to make `greenhouse`, and the word returns to your editor’s text color. You can install both fonts side by side.
+
+English matches ignore case. An adjacent ASCII letter, digit or underscore prevents a match. Japanese spellings can match inside longer words. For example, only 緑 in 緑茶 turns green. Results can vary if the app splits text into separate runs.
+
+Try red, orange, yellow, green, cyan, blue, indigo, violet, purple, pink, brown and gray (or grey). To change the [spellings and palettes](scripts/words.py), edit the list and rebuild both fonts using the instructions below.
+
+## Try Niji Type
 
 Open the [playground](https://nijitype.yutat23.com/) and type in English or Japanese. The sample follows the page language, and you can switch languages at any time. To try it offline, open [docs/index.html](docs/index.html) from a local copy of this repository. Nothing you type leaves your browser.
 
@@ -81,4 +91,4 @@ The tests shape Japanese and Latin text with HarfBuzz, check both directions acr
 
 ## Credits and license
 
-Niji Type adapts [Zen Maru Gothic Bold](https://github.com/google/fonts/tree/main/ofl/zenmarugothic) by Yoshimichi Ohira. The original and modified fonts are distributed under the [SIL Open Font License 1.1](OFL.txt). Include the license when redistributing the fonts.
+Niji Type and Niji Type Words adapt [Zen Maru Gothic Bold](https://github.com/google/fonts/tree/main/ofl/zenmarugothic) by Yoshimichi Ohira. The original and modified fonts are distributed under the [SIL Open Font License 1.1](OFL.txt). Include the license when redistributing the fonts.
