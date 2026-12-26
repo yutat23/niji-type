@@ -1,0 +1,84 @@
+[![Niji Type — a black cat taps a keyboard and sends a rainbow across the page](docs/images/niji-type.png)](https://niji.yutat23.com/)
+
+**[Try it live](https://niji.yutat23.com/)** · [Download TTF](https://niji.yutat23.com/fonts/NijiType-Bold.ttf) · [Download WOFF2](https://niji.yutat23.com/fonts/NijiType-Bold.woff2) · [日本語](README.ja.md)
+
+**Type `!` after `Rainbow`. Watch the `R` turn pink.** Press Backspace and it turns violet again.
+
+Niji Type is a Japanese and Latin color font that shifts through seven colors as you type. The font picks the colors, so it works **in your browser and in compatible text editors** without JavaScript or a special extension. *Niji* (虹) means rainbow in Japanese.
+
+[![Adding and removing an exclamation mark after Rainbow and にじいろのもじ shifts the colors of the letters already on screen.](docs/images/typing.gif)](https://niji.yutat23.com/)
+
+## Try it
+
+Open the [playground](https://niji.yutat23.com/) and type in either field. To try it offline, open [docs/index.html](docs/index.html) from a local copy of this repository. Nothing you type leaves your browser.
+
+| Mode | When you type at the end | CSS `font-feature-settings` |
+| --- | --- | --- |
+| **Wave** (default) | The last letter stays pink. Every earlier letter shifts one color. | `"calt" 1, "ss01" 0` |
+| **Forward** | The first letter stays pink. Each new letter takes the next color. | `"calt" 0, "ss01" 1` |
+| **Plain** | The letters keep their shape and spacing in a single color. | `"calt" 0, "ss01" 0` |
+
+## Bring the rainbow to your text editor
+
+Install the [TTF](https://niji.yutat23.com/fonts/NijiType-Bold.ttf) and select **Niji Type** in your editor. The effect relies on support for color fonts (COLR/CPAL) and contextual alternates (`calt`).
+
+Here are two examples of editors where we verified the color changes in both English and Japanese.
+
+| TextEdit on macOS | VS Code on macOS and Windows 11 |
+| :---: | :---: |
+| ![TextEdit showing Rainbow on two lines. Adding an exclamation mark on the second line turns its R pink.](docs/images/textedit-en.png) | ![VS Code showing Rainbow with a violet R on the first line and Rainbow! with a pink R on the second.](docs/images/vscode-windows-en.png) |
+
+In **TextEdit on macOS**, open a rich text document and choose **Niji Type** from the font menu. Type `Rainbow` on two lines, then add `!` to the second line and compare the colors.
+
+In **VS Code**, add these entries to `settings.json` and open a plain `.txt` file. We used the same settings in VS Code 1.151.1 on macOS and 1.146.0 on Windows 11. The file stores just the text. The font supplies the colors.
+
+```json
+{
+  "editor.fontFamily": "'Niji Type', Consolas, monospace",
+  "editor.fontWeight": "700",
+  "editor.fontLigatures": true
+}
+```
+
+In our Windows 11 test, Notepad 11.2609.11.0 displayed both English and Japanese in a single color.
+
+## Use it on the web
+
+Copy [NijiType-Bold.woff2](docs/fonts/NijiType-Bold.woff2) and [OFL.txt](docs/fonts/OFL.txt) next to your stylesheet. The same CSS works for an input, a textarea or a heading.
+
+```css
+@font-face {
+  font-family: "Niji Type";
+  src: url("./NijiType-Bold.woff2") format("woff2");
+  font-weight: 700;
+}
+
+.niji {
+  font: 700 2.5rem/1.5 "Niji Type", sans-serif;
+  font-feature-settings: "calt" 1, "ss01" 0;
+  font-palette: light;
+}
+```
+
+```html
+<input class="niji" aria-label="Try Niji Type" value="Rainbow">
+```
+
+Use `font-palette: dark` on dark backgrounds. A [WOFF](docs/fonts/NijiType-Bold.woff) file is also available.
+
+## Build and test
+
+The fonts in [docs/fonts](docs/fonts/) are ready to use. To change the palette, edit `LIGHT` and `DARK` in [scripts/build.py](scripts/build.py), keeping seven colors in each. The source font is included. These commands use Python 3.14 on macOS or Linux.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python scripts/build.py
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+The tests shape Japanese and Latin text with HarfBuzz, check both directions across palette boundaries and compare the desktop and web fonts.
+
+## Credits and license
+
+Niji Type adapts [Zen Maru Gothic Bold](https://github.com/google/fonts/tree/main/ofl/zenmarugothic) by Yoshimichi Ohira. The original and modified fonts are distributed under the [SIL Open Font License 1.1](OFL.txt). Include the license when redistributing the fonts.

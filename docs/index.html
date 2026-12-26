@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try Niji Type in your browser or text editor. Watch seven colors shift as you type in English or Japanese.">
+  <title>Niji Type / にじいろの文字</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+  <link rel="canonical" href="https://niji.yutat23.com/">
+  <meta property="og:title" content="Niji Type">
+  <meta property="og:description" content="Color your words. 文字に、彩りを。">
+  <meta property="og:image" content="https://niji.yutat23.com/images/niji-type.webp">
+  <meta property="og:url" content="https://niji.yutat23.com/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="ja">
+  <main id="en">
+    <h1><img src="images/niji-type.webp" width="2172" height="724" alt="Niji Type"></h1>
+    <header>
+      <h2>
+        <span class="en">Color your words.</span>
+        <span class="ja" lang="ja">文字に、彩りを。</span>
+      </h2>
+      <nav>
+        <a href="#ja" lang="ja" class="to-ja">日本語</a>
+        <a href="#en" lang="en" class="to-en">English</a>
+        <label class="theme">
+          <input type="checkbox" id="dark">
+          <span class="switch"></span>
+          <span class="en">Dark</span><span lang="ja" class="ja">ダーク</span>
+        </label>
+      </nav>
+      <fieldset>
+        <legend class="sr"><span class="en">Color mode</span><span class="ja" lang="ja">色のつき方</span></legend>
+        <label>
+          <input type="radio" name="mode" id="wave" checked>
+          <span><span class="en">Wave</span><span class="ja" lang="ja">全体が変わる</span></span>
+        </label>
+        <label>
+          <input type="radio" name="mode" id="forward">
+          <span><span class="en">Forward</span><span class="ja" lang="ja">順に色づく</span></span>
+        </label>
+        <label>
+          <input type="radio" name="mode" id="plain">
+          <span><span class="en">Plain</span><span class="ja" lang="ja">単色</span></span>
+        </label>
+      </fieldset>
+    </header>
+
+    <section class="paper">
+      <label for="latin">
+        <span class="pencil">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path id="pen" d="M4 15.5 16.8 2.7q1.3-1.3 2.7 0l1.8 1.8q1.3 1.3 0 2.7L8.5 20 2.8 21.2ZM14.5 5l4.5 4.5M4 15.5 8.5 20"/>
+          </svg>
+          Type here
+          <svg class="curve" viewBox="0 0 48 36" aria-hidden="true">
+            <path id="arrow" d="M2 5C16 2 36 8 39 30M30 23Q35 28 39 31L45 21"/>
+          </svg>
+        </span>
+        <input type="text" id="latin" value="Rainbow" placeholder="Type here" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="tip">
+      </label>
+      <label for="kana" lang="ja">
+        <span class="pencil">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pen"/></svg>
+          ここに入力
+          <svg class="curve" viewBox="0 0 48 36" aria-hidden="true"><use href="#arrow"/></svg>
+        </span>
+        <input type="text" id="kana" value="にじいろのもじ" placeholder="ここに入力" autocomplete="off" spellcheck="false" aria-describedby="tip">
+      </label>
+    </section>
+
+    <div id="tip" aria-live="polite">
+      <p class="wave">
+        <span class="en">Type <b>!</b> after Rainbow. The R turns pink. Press Backspace and it turns violet again.</span>
+        <span class="ja" lang="ja">「にじいろのもじ」に「！」を足すと、先頭の「に」が紫からピンクに。「！」を消すと紫に戻ります。</span>
+      </p>
+      <p class="forward">
+        <span class="en">The first letter stays pink. Keep typing to repeat all seven colors.</span>
+        <span class="ja" lang="ja">先頭はいつもピンク。末尾に文字を足すと、7色が順に続きます。</span>
+      </p>
+      <p class="plain">
+        <span class="en">Same letters, same spacing. Switch back to Wave to bring the colors back.</span>
+        <span class="ja" lang="ja">色を消しても字形と文字幅はそのまま。「全体が変わる」で色が戻ります。</span>
+      </p>
+    </div>
+
+    <section class="desktop">
+      <div>
+        <h2>
+          <span class="en">Bring the rainbow to your text editor.</span>
+          <span class="ja" lang="ja">テキストエディタでも、虹色に。</span>
+        </h2>
+        <p class="en">Install the TTF and try <strong>Niji Type</strong> in your favorite editor. Even a plain text file can change color as you type.</p>
+        <p class="ja" lang="ja">TTF をインストールして、お使いのエディタで「Niji Type」を選んでみてください。いつものテキストファイルも、打つたびにカラフルに。</p>
+        <a class="install" href="fonts/NijiType-Bold.ttf" download>
+          <span class="en">Download TTF</span><span class="ja" lang="ja">TTF をダウンロード</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <p class="note">
+          <span class="en">Some editors may display the text in a single color.</span>
+          <span class="ja" lang="ja">※ エディタによっては単色で表示される場合があります。</span>
+        </p>
+        <details>
+          <summary>
+            <span class="en">Editors we tested and how to set them up</span>
+            <span class="ja" lang="ja">動作確認済みのエディタと設定例</span>
+          </summary>
+          <h3 class="en">TextEdit on macOS</h3>
+          <h3 class="ja" lang="ja">テキストエディット（Mac）</h3>
+          <p class="en">Open a rich text document and choose <strong>Niji Type</strong> from the font menu. Try adding and removing the exclamation mark in <b>Rainbow!</b></p>
+          <p class="ja" lang="ja">リッチテキスト書類を開き、フォントに「Niji Type」を選びます。「にじいろのもじ！」の最後の「！」を消したり、打ち直したりしてみてください。</p>
+          <h3 class="en">VS Code on macOS and Windows</h3>
+          <h3 class="ja" lang="ja">VS Code（Mac・Windows）</h3>
+          <p class="en">Add these entries to <code>settings.json</code>, then try typing in a plain <code>.txt</code> file.</p>
+          <p class="ja" lang="ja"><code>settings.json</code> に次の設定を追加して、<code>.txt</code> ファイルに文字を打ってみてください。</p>
+          <pre><code>{
+  "editor.fontFamily": "'Niji Type', Consolas, monospace",
+  "editor.fontWeight": "700",
+  "editor.fontLigatures": true
+}</code></pre>
+        </details>
+      </div>
+      <a class="example" href="images/vscode-windows.png">
+        <img src="images/vscode-windows.png" width="1280" height="812" alt="">
+        <span class="sr en">See how adding an exclamation mark changes both lines in VS Code on Windows 11</span>
+        <span class="sr ja" lang="ja">Windows 11 の VS Code で日英の文末に感嘆符を付けたときの色の違いを拡大表示</span>
+      </a>
+    </section>
+
+    <footer>
+      <div class="copy">
+        <p class="en">Niji means rainbow in Japanese. OpenType picks the colors as you type. Your text stays in this browser. A line break, a change of script or a fallback font can restart the sequence.</p>
+        <p class="ja" lang="ja">デモに入力した文字はサーバーに送信しません。改行や文字種の切り替わり、別のフォントで描かれる絵文字の前後では、配色がリセットされることがあります。</p>
+        <p class="credits">Zen Maru Gothic Bold · <a href="fonts/OFL.txt">SIL OFL 1.1</a></p>
+      </div>
+      <div class="downloads">
+        <a href="fonts/NijiType-Bold.woff2" download>WOFF2 ↓</a>
+        <a href="fonts/NijiType-Bold.woff" download>WOFF ↓</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
