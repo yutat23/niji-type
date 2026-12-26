@@ -31,8 +31,10 @@ body:has(#dark:checked) {
   --palette: dark;
   color-scheme: dark;
 }
-body:target .en, body:target .to-ja,
-body:not(:target) .ja, body:not(:target) .to-en { display: none; }
+/* Keep the language links working without JavaScript. */
+body:target :is(.en, .to-ja),
+html[lang="ja"] :is(.en, .to-ja),
+html[lang="en"] body:not(:target) :is(.ja, .to-en) { display: none; }
 
 main { margin: auto; width: min(92%, 1060px); padding: 0 0 36px; }
 header, nav, .theme, .downloads, footer {

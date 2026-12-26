@@ -3,7 +3,8 @@ export default {
   worker: {
     name: "niji-type",
     compatibilityDate: "2026-12-26",
-    domains: ["niji.yutat23.com"],
+    // Keep the old domain for TLS. The route in redirect/ handles its requests.
+    domains: ["nijitype.yutat23.com", "niji.yutat23.com"],
     workersDev: false,
     previewUrls: false,
     observability: {

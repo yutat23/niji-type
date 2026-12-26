@@ -1,0 +1,10 @@
+{
+  "name": "niji-type-redirect",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-26",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "niji.yutat23.com/*", "zone_name": "yutat23.com" }
+  ]
+}

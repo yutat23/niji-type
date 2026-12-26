@@ -1,16 +1,16 @@
-[![Niji Type — a black cat taps a keyboard and sends a rainbow across the page](docs/images/niji-type.png)](https://niji.yutat23.com/)
+[![Niji Type — a black cat taps a keyboard and sends a rainbow across the page](docs/images/niji-type.png)](https://nijitype.yutat23.com/)
 
-**[Try it live](https://niji.yutat23.com/)** · [Download TTF](https://niji.yutat23.com/fonts/NijiType-Bold.ttf) · [Download WOFF2](https://niji.yutat23.com/fonts/NijiType-Bold.woff2) · [日本語](README.ja.md)
+**[Try it live](https://nijitype.yutat23.com/)** · [Download TTF](https://nijitype.yutat23.com/fonts/NijiType-Bold.ttf) · [Download WOFF2](https://nijitype.yutat23.com/fonts/NijiType-Bold.woff2) · [日本語](README.ja.md)
 
 **Type `!` after `Rainbow`. Watch the `R` turn pink.** Press Backspace and it turns violet again.
 
 Niji Type is a Japanese and Latin color font that shifts through seven colors as you type. The font picks the colors, so it works **in your browser and in compatible text editors** without JavaScript or a special extension. *Niji* (虹) means rainbow in Japanese.
 
-[![Adding and removing an exclamation mark after Rainbow and にじいろのもじ shifts the colors of the letters already on screen.](docs/images/typing.gif)](https://niji.yutat23.com/)
+[![Adding and removing an exclamation mark after Rainbow and にじいろのもじ shifts the colors of the letters already on screen.](docs/images/typing.gif)](https://nijitype.yutat23.com/)
 
 ## Try it
 
-Open the [playground](https://niji.yutat23.com/) and type in either field. To try it offline, open [docs/index.html](docs/index.html) from a local copy of this repository. Nothing you type leaves your browser.
+Open the [playground](https://nijitype.yutat23.com/) and type in either field. To try it offline, open [docs/index.html](docs/index.html) from a local copy of this repository. Nothing you type leaves your browser.
 
 | Mode | When you type at the end | CSS `font-feature-settings` |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Open the [playground](https://niji.yutat23.com/) and type in either field. To tr
 
 ## Bring the rainbow to your text editor
 
-Install the [TTF](https://niji.yutat23.com/fonts/NijiType-Bold.ttf) and select **Niji Type** in your editor. The effect relies on support for color fonts (COLR/CPAL) and contextual alternates (`calt`).
+Install the [TTF](https://nijitype.yutat23.com/fonts/NijiType-Bold.ttf) and select **Niji Type** in your editor. The effect relies on support for color fonts (COLR/CPAL) and contextual alternates (`calt`).
 
 Here are two examples of editors where we verified the color changes in both English and Japanese.
 

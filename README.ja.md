@@ -1,16 +1,16 @@
-[![Niji Type — 黒猫がキーボードをたたくと、虹が広がる](docs/images/niji-type.png)](https://niji.yutat23.com/#ja)
+[![Niji Type — 黒猫がキーボードをたたくと、虹が広がる](docs/images/niji-type.png)](https://nijitype.yutat23.com/#ja)
 
-**[ブラウザで試す](https://niji.yutat23.com/#ja)** · [TTF をダウンロード](https://niji.yutat23.com/fonts/NijiType-Bold.ttf) · [WOFF2 をダウンロード](https://niji.yutat23.com/fonts/NijiType-Bold.woff2) · [English](README.md)
+**[ブラウザで試す](https://nijitype.yutat23.com/#ja)** · [TTF をダウンロード](https://nijitype.yutat23.com/fonts/NijiType-Bold.ttf) · [WOFF2 をダウンロード](https://nijitype.yutat23.com/fonts/NijiType-Bold.woff2) · [English](README.md)
 
 **「にじいろのもじ」の最後に「！」を足すと、先頭の「に」が紫からピンクに。** 「！」を消すと、また紫に戻ります。
 
 Niji Type は、文字を打つたびに、それまで打った文字も7色に変化するカラーフォントです。色の並びを決めるのはフォント自身。**ブラウザでも、対応するテキストエディタでも**、日本語と英語で遊べます。JavaScript も専用の拡張機能もいりません。
 
-[![「にじいろのもじ」に「！」を、Rainbow に ! を足したり消したりすると、先頭まで色が順に変わる様子](docs/images/typing.gif)](https://niji.yutat23.com/#ja)
+[![「にじいろのもじ」に「！」を、Rainbow に ! を足したり消したりすると、先頭まで色が順に変わる様子](docs/images/typing.gif)](https://nijitype.yutat23.com/#ja)
 
 ## まずは一文字、打ってみる
 
-[デモページ](https://niji.yutat23.com/#ja) の日本語と英語、どちらの欄にも入力できます。リポジトリを手元に保存すれば、[docs/index.html](docs/index.html#ja) を開くだけでオフラインでも試せます。入力した文字はサーバーに送信しません。
+[デモページ](https://nijitype.yutat23.com/#ja) の日本語と英語、どちらの欄にも入力できます。リポジトリを手元に保存すれば、[docs/index.html](docs/index.html#ja) を開くだけでオフラインでも試せます。入力した文字はサーバーに送信しません。
 
 | モード | 末尾に文字を足すと | CSS の `font-feature-settings` |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Niji Type は、文字を打つたびに、それまで打った文字も7色に
 
 ## テキストエディタでも、虹色に。
 
-[TTF 版](https://niji.yutat23.com/fonts/NijiType-Bold.ttf) をインストールして、お使いのエディタで **Niji Type** を選んでください。カラーフォント（COLR/CPAL）と文脈に応じた字形置換（`calt`）に対応するエディタで、文字を打つたびに色が変わります。
+[TTF 版](https://nijitype.yutat23.com/fonts/NijiType-Bold.ttf) をインストールして、お使いのエディタで **Niji Type** を選んでください。カラーフォント（COLR/CPAL）と文脈に応じた字形置換（`calt`）に対応するエディタで、文字を打つたびに色が変わります。
 
 以下は、日本語と英語の両方で色の変化を確認した環境の一例です。
 
