@@ -10,13 +10,22 @@ Niji Type は、文字を打つたびに、それまで打った文字も7色に
 
 ## Niji Type Words
 
+**Niji Type Words** は、色の名前だけをその色で表示するフォントです。日本語と英語で12色に対応しています。
+
+[![「青は藍より出でて藍より青し」の「青」は青色、「藍」は藍色で表示されます。](docs/images/words-ja.png)](https://nijitype.yutat23.com/?font=words#ja)
+
 [色の名前を打ってみる](https://nijitype.yutat23.com/?font=words#ja) · [TTF](https://nijitype.yutat23.com/fonts/NijiTypeWords-Bold.ttf) · [WOFF2](https://nijitype.yutat23.com/fonts/NijiTypeWords-Bold.woff2) · [2書体まとめてダウンロード](https://github.com/yutat23/niji-type/releases/latest)
 
-「緑の葉と赤い実」と打つと、「緑」と「赤」だけがそれぞれの色に。**Niji Type Words** は、色の名前を見つけるとその色で表示する、もう一つのフォントです。ほかの文字にはアプリの文字色が使われます。2書体を一緒にインストールできます。
+<details>
+<summary>対応する色と表記</summary>
+
+ほかの文字にはアプリの文字色が使われます。Niji Type と一緒にインストールできます。
 
 「みどり」「緑」「ミドリ」「Green」「green」はすべて緑色です。日本語では「緑茶」の「緑」も色づきます。英語では大文字と小文字を区別せず、前後に英数字やアンダースコアが続く場合は色をつけません。例えば `greenhouse` はそのままです。アプリが文字列を分けて描画する場合、結果が変わることがあります。
 
 対応する12色は赤・橙・黄・緑・水色・青・藍色・菫色・紫・ピンク・茶色・灰色です。[表記と配色の一覧](scripts/words.py) を編集して下記の手順で両方のフォントを作り直せます。
+
+</details>
 
 ## Niji Type を試す
 

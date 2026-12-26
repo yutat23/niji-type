@@ -10,13 +10,22 @@ Niji Type is a Japanese and Latin color font that shifts through seven colors as
 
 ## Niji Type Words
 
+**Niji Type Words** displays each color name in its own color. It recognizes 12 colors in English and Japanese.
+
+[![“Roses are red, Violets are blue” with “red” in red and “blue” in blue.](docs/images/words-en.png)](https://nijitype.yutat23.com/?font=words#en)
+
 [Try color names](https://nijitype.yutat23.com/?font=words#en) · [TTF](https://nijitype.yutat23.com/fonts/NijiTypeWords-Bold.ttf) · [WOFF2](https://nijitype.yutat23.com/fonts/NijiTypeWords-Bold.woff2) · [Download both families](https://github.com/yutat23/niji-type/releases/latest)
 
-Type `green tea` and **Niji Type Words** turns just `green` green. Keep typing after `green` to make `greenhouse`, and the word returns to your editor’s text color. You can install both fonts side by side.
+<details>
+<summary>Color names and matching rules</summary>
+
+Other text keeps your editor’s color. You can install both fonts side by side.
 
 English matches ignore case. An adjacent ASCII letter, digit or underscore prevents a match. Japanese spellings can match inside longer words. For example, only 緑 in 緑茶 turns green. Results can vary if the app splits text into separate runs.
 
 Try red, orange, yellow, green, cyan, blue, indigo, violet, purple, pink, brown and gray (or grey). To change the [spellings and palettes](scripts/words.py), edit the list and rebuild both fonts using the instructions below.
+
+</details>
 
 ## Try Niji Type
 
