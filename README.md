@@ -10,7 +10,7 @@ Niji Type is a Japanese and Latin color font that shifts through seven colors as
 
 ## Try it
 
-Open the [playground](https://nijitype.yutat23.com/) and type in either field. To try it offline, open [docs/index.html](docs/index.html) from a local copy of this repository. Nothing you type leaves your browser.
+Open the [playground](https://nijitype.yutat23.com/) and type in English or Japanese. The sample follows the page language, and you can switch languages at any time. To try it offline, open [docs/index.html](docs/index.html) from a local copy of this repository. Nothing you type leaves your browser.
 
 | Mode | When you type at the end | CSS `font-feature-settings` |
 | --- | --- | --- |
