@@ -29,7 +29,7 @@ Niji Type は、文字を打つたびに、それまで打った文字も7色に
 
 </details>
 
-## Niji Type を試す
+## デモページ
 
 [デモページ](https://nijitype.yutat23.com/#ja) の入力欄には、日本語も英語も入力できます。見本の文字はページの表示言語に合わせて切り替わります。リポジトリを手元に保存すれば、[docs/index.html](docs/index.html#ja) を開くだけでオフラインでも試せます。入力した文字はサーバーに送信しません。
 
@@ -63,7 +63,7 @@ Niji Type は、文字を打つたびに、それまで打った文字も7色に
 
 Windows 11 のメモ帳（11.2609.11.0）で試したところ、日本語も英語も単色で表示されました。
 
-## 自分のサイトで使う
+## Webサイトで使う
 
 [NijiType-Bold.woff2](docs/fonts/NijiType-Bold.woff2) と [OFL.txt](docs/fonts/OFL.txt) を CSS ファイルと同じ場所に置きます。入力欄のほか、見出しやテキストエリアにも使えます。
 
@@ -87,7 +87,7 @@ Windows 11 のメモ帳（11.2609.11.0）で試したところ、日本語も英
 
 暗い背景には `font-palette: dark` が使えます。[WOFF 版](docs/fonts/NijiType-Bold.woff) もあります。
 
-## フォントを作り直す
+## ビルド
 
 そのまま使えるフォントは [docs/fonts](docs/fonts/) にあります。自分の好きな7色に変えるには、[scripts/build.py](scripts/build.py) の `LIGHT` と `DARK` を書き換えてください。元のフォントも同梱しています。以下は macOS または Linux で Python 3.14 を使う場合の手順です。
 

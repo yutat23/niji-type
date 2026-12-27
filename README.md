@@ -29,7 +29,7 @@ Try red, orange, yellow, green, cyan, blue, indigo, violet, purple, pink, brown 
 
 </details>
 
-## Try Niji Type
+## Demo
 
 Open the [playground](https://nijitype.yutat23.com/) and type in English or Japanese. The sample follows the page language, and you can switch languages at any time. To try it offline, open [docs/index.html](docs/index.html) from a local copy of this repository. Nothing you type leaves your browser.
 
@@ -87,7 +87,7 @@ Copy [NijiType-Bold.woff2](docs/fonts/NijiType-Bold.woff2) and [OFL.txt](docs/fo
 
 Use `font-palette: dark` on dark backgrounds. A [WOFF](docs/fonts/NijiType-Bold.woff) file is also available.
 
-## Build and test
+## Build
 
 The fonts in [docs/fonts](docs/fonts/) are ready to use. To change the palette, edit `LIGHT` and `DARK` in [scripts/build.py](scripts/build.py), keeping seven colors in each. The source font is included. These commands use Python 3.14 on macOS or Linux.
 
