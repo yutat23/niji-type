@@ -22,19 +22,19 @@ LIGHT = "E33168 F36632 CB8A00 009A6D 009BC2 375CE6 9344D7".split()
 DARK = "FF74AC FF955D FFDB58 5AE4AC 4FD9F0 869DFF CE95FF".split()
 
 
-def set_identity(font, family, description):
+def set_identity(font, family, description, version):
     ps_name = family.replace(" ", "") + "-Bold"
     # Keep the original copyright, designer and license records.
     names = font["name"]
     names.names = [r for r in names.names if r.nameID in (0, 9, 13, 14)]
-    font["head"].fontRevision = 1.0
+    font["head"].fontRevision = float(version)
     font["OS/2"].achVendID = "NONE"
     fields = {
         1: family,
         2: "Bold",
-        3: f"1.000;NONE;{ps_name}",
+        3: f"{version};NONE;{ps_name}",
         4: f"{family} Bold",
-        5: "Version 1.000",
+        5: f"Version {version}",
         6: ps_name,
         10: description,
     }
@@ -89,7 +89,7 @@ def add_colors(font):
 
 
 def set_palettes(font, layers, light, dark):
-    font["COLR"] = buildCOLR(layers, version=0, glyphMap=font.getReverseGlyphMap())
+    font["COLR"] = buildCOLR(layers, glyphMap=font.getReverseGlyphMap())
     palettes = [
         [tuple(c / 255 for c in bytes.fromhex(rgb)) + (1.0,) for rgb in colors]
         for colors in (light, dark)
@@ -129,13 +129,13 @@ def features(groups):
     return "\n".join(rows)
 
 
-def new_font(family, description):
+def new_font(family, description, version="1.000"):
     font = TTFont(SOURCE, recalcTimestamp=False)
     # This horizontal font supplies its own shaping rules.
     for tag in ("GSUB", "GPOS", "GDEF", "BASE", "vhea", "vmtx", "DSIG"):
         if tag in font:
             del font[tag]
-    set_identity(font, family, description)
+    set_identity(font, family, description, version)
     return font
 
 
@@ -149,11 +149,11 @@ def save(font):
 
 
 def build_words():
-    font = new_font("Niji Type Words", "Color names in English and Japanese. "
-                    "Based on Zen Maru Gothic Bold.")
-    layers, rules = words.build_rules(font, variant)
+    font = new_font("Niji Type Words", "Color names and rainbows in English and Japanese. "
+                    "Based on Zen Maru Gothic Bold.", version="1.001")
+    layers, rules = words.build_rules(font, variant, len(LIGHT))
     light, dark, _ = zip(*words.COLORS)
-    set_palettes(font, layers, light, dark)
+    set_palettes(font, layers, [*light, *reversed(LIGHT)], [*dark, *reversed(DARK)])
     addOpenTypeFeaturesFromString(font, rules)
     save(font)
 

@@ -10,7 +10,7 @@ Niji Type is a Japanese and Latin color font that shifts through seven colors as
 
 ## Niji Type Words
 
-**Niji Type Words** displays each color name in its own color. It recognizes 12 colors in English and Japanese.
+**Niji Type Words** displays each color name in its own color. It recognizes 12 colors in English and Japanese. Type the final `w` in `rainbow` and **all seven letters light up at once**.
 
 [![“Roses are red, Violets are blue” with “red” in red and “blue” in blue.](docs/images/words-en.png)](https://nijitype.yutat23.com/?font=words#en)
 
@@ -18,6 +18,8 @@ Niji Type is a Japanese and Latin color font that shifts through seven colors as
 
 <details>
 <summary>Color names and matching rules</summary>
+
+In `rainbow` and `rainbows`, each letter takes a color from the rainbow. In apps that support COLRv1, a single gradient spans each Japanese spelling, including 虹, 虹色 and 七色.
 
 Other text keeps your editor’s color. You can install both fonts side by side.
 
